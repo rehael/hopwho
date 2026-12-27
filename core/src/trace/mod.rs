@@ -57,6 +57,8 @@ impl Hop {
 }
 
 /// What a probe came back with.
+// Only the Windows prober exists so far; elsewhere every probe counts as lost.
+#[cfg_attr(not(windows), allow(dead_code))]
 pub(crate) enum Reply {
     /// A router on the way said the probe ran out of hops.
     Hop(IpAddr),
