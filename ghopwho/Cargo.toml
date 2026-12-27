@@ -1,0 +1,32 @@
+[package]
+name = "ghopwho"
+description = "What is this address: route, DNS, origin network and registration data in one window."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+hopwho-core.workspace = true
+# glow (OpenGL) instead of the default wgpu: it compiles much faster and the binary is smaller.
+# clipboard: without it copied text never reaches the system clipboard.
+# x11 and wayland matter on Linux only.
+eframe = { version = "0.38.1", default-features = false, features = [
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+# The settings file. No `display`: the file is written from a template with comments.
+toml = { version = "1.2.3", default-features = false, features = ["parse", "serde", "std"] }
+
+# `cargo binstall` takes the archive of the GitHub release: both programs are in it.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/hopwho-{ target }{ archive-suffix }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"

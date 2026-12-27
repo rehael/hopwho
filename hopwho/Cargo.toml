@@ -1,8 +1,20 @@
 [package]
 name = "hopwho"
-description = "What is this address: route, DNS and registration data for an IP, a domain or a URL"
+description = "What is this address: DNS, origin network and registration data for an IP, a domain or a URL"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 publish.workspace = true
+
+[dependencies]
+hopwho-core.workspace = true
+
+# `cargo binstall` takes the archive of the GitHub release: both programs are in it.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/hopwho-{ target }{ archive-suffix }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
