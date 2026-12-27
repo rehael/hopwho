@@ -15,7 +15,8 @@ Answers "what is this address" as simply as possible, for an IP address, a domai
 - Resolver choices: system, first DNS server of the adapter, Cloudflare, OpenDNS, Google.
 - Out of scope: TLS, SPF, DMARC, MTA-STS, geolocation.
 - No publication on crates.io (`publish = false`). Releases are GitHub releases, installed with `cargo binstall --git`.
-- Windows is the main platform. Mac and Linux must build and run; the route trace is Windows only so far and says so.
+- Windows is the main platform. Linux must build and run; the route trace is Windows only so far and says so.
+- CI builds and releases Windows and Linux. macOS left the matrix on 2026-12-28: hosted arm64 runners did not pick the job up and the release waits for every build. The code built there once and is not checked since.
 - The route trace uses the Windows ICMP interface (`IcmpSendEcho`, `Icmp6SendEcho2`), which needs no administrator rights. `trippy-core` was ruled out because it needs them.
 - DNS goes over `hickory-proto` for the wire format and plain sockets, plus `DnsQuery_W` for the system resolver.
 - The window paints its controls by hand on eframe: an approach rebuilt here from the idea, with no code taken from elsewhere.

@@ -24,7 +24,7 @@ cargo binstall --git https://github.com/rehael/hopwho hopwho
 cargo binstall --git https://github.com/rehael/hopwho ghopwho
 ```
 
-Or take the archive for your platform from the [releases](https://github.com/rehael/hopwho/releases). From source: `cargo install --git https://github.com/rehael/hopwho hopwho ghopwho` (Rust 1.95 or newer).
+Or take the Windows or Linux archive from the [releases](https://github.com/rehael/hopwho/releases). From source, which is the way on macOS: `cargo install --git https://github.com/rehael/hopwho hopwho ghopwho` (Rust 1.95 or newer).
 
 ## Use
 
@@ -42,7 +42,7 @@ In the window: pick the resolver (system, first DNS server of the adapter, Cloud
 
 ## Platforms
 
-Windows is the main platform; the route trace needs no administrator rights there. On macOS and Linux the route trace is not available yet, the rest works.
+Windows is the main platform; the route trace needs no administrator rights there. On Linux and macOS the route trace is not available yet, the rest works. Releases are built for Windows and Linux.
 
 ## Licence
 
